@@ -132,7 +132,7 @@ export const CategoryPage = () => {
 								isLoading || listingView.isApplying
 							}
 							header={
-								<GridHeader title="All Listings">
+								<GridHeader title="All Items">
 									{(isLoading ||
 										listingView.listings.length >
 											0) && (

@@ -9,13 +9,13 @@ export const INFO_PAGES: Record<InfoPageKey, InfoPageContent> = {
 	[InfoPageKey.ABOUT]: {
 		title: 'About Heirloom.shop',
 		contentHtml:
-			'<p>Heirloom.shop is an exclusive marketplace for American and European makers that exhibit a high level of craftsmanship, offering a universal shopping experience and authentic discovery, free of promoted content.</p><p />' +
+			'<p>Heirloom.shop is a marketplace featuring makers that exhibit the highest level of craftsmanship, built for authentic discovery and free of noise.</p><p />' +
 			'<h1>Background</h1>' +
 			'<p>Online commerce facilitated a renaissance in the business of handcrafted goods. Centuries-old workshops found new life, and countless new makers emerged as direct-to-consumer businesses that would have been impossible in previous decades.</p>' +
-			'<p>In recent years, though, online marketplaces have lost the plot. Listings with AI-generated images for mass-produced drop-shipped junk posing as handmade are everywhere. Interfaces are inundated with marketing content.</p><p />' +
+			'<p>In recent years, though, online marketplaces have lost the plot. Deceptive listings and AI slop are everywhere. These platforms feel incredibly pushy and are overwhelmed with marketing.</p><p />' +
 			'<h1>The Idea</h1>' +
 			'<p>Heirloom is a marketplace that seeks to offer the kind of authentic discovery of handcrafted goods that the web once enabled but has since disappeared.</p>' +
-			'<ul><li>Membership is restricted to shops that make their own products and have a proven record of excellence</li><li>Visibility is influenced only by relevance and reputation (never paid promotion)</li><li>The interface is free of any kind of marketing content</li><li>All listing content is authentic (AI-generated content is strictly forbidden)</li></ul><p />' +
+			'<ul><li>Membership is restricted to shops that make their own products and have a proven record of excellence</li><li>Visibility is influenced only by relevance and reputation (never paid promotion)</li><li>The interface never pushes you to buy anything</li><li>All listing content is real (AI images are strictly forbidden)</li></ul><p />' +
 			'<h1>How It Works</h1>' +
 			'<p>Makers operate their own shops on Heirloom, and are individually responsible for fulfilling orders and handling any customer service requests. Each has their own policies for shipping, returns, etc., which are outlined on every listing page.</p>' +
 			'<p>Heirloom handles all payments, and guarantees customers that they receive what they order within the expected fulfillment window.</p>' +

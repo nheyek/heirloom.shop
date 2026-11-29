@@ -1,6 +1,5 @@
-import { Accordion, Icon } from '@chakra-ui/react';
+import { Accordion } from '@chakra-ui/react';
 import { SubHeading } from '@client/components/textDisplay/SubHeading';
-import { ACCORDION_ICON_SIZE } from '@client/constants';
 import { ReactNode } from 'react';
 import { FaCaretDown } from 'react-icons/fa6';
 
@@ -16,13 +15,8 @@ export const AccordionTrigger = ({ title, ...props }: Props) => (
 		>
 			{title}
 		</SubHeading>
-		<Accordion.ItemIndicator>
-			<Icon
-				as={FaCaretDown}
-				color="black"
-				w={ACCORDION_ICON_SIZE}
-				h={ACCORDION_ICON_SIZE}
-			/>
+		<Accordion.ItemIndicator color="black">
+			<FaCaretDown />
 		</Accordion.ItemIndicator>
 	</Accordion.ItemTrigger>
 );
