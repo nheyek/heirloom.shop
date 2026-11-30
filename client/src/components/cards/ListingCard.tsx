@@ -128,6 +128,7 @@ export const ListingCard = ({
 			variant="elevated"
 			position="relative"
 			width={CARD_WIDTH}
+			gap={1}
 		>
 			{topRight && (
 				<Box
@@ -185,9 +186,9 @@ export const ListingCard = ({
 				<Card.Body
 					p={3}
 					pb={2}
-					gap={1}
+					gap={2}
 				>
-					<Stack gap={0}>
+					<Stack gap={0.5}>
 						<RouterLink
 							to={listingUrl}
 							onClick={(e) => e.stopPropagation()}

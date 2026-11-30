@@ -33,7 +33,8 @@ export const CategoryBreadcrumb = ({
 	return (
 		<Breadcrumb.Root my={1}>
 			<Breadcrumb.List
-				fontSize={28}
+				fontSize={24}
+				fontWeight={500}
 				flexWrap="wrap"
 				rowGap={2}
 			>
@@ -63,7 +64,7 @@ export const CategoryBreadcrumb = ({
 
 				<Breadcrumb.Item>
 					<Breadcrumb.CurrentLink
-						fontWeight={500}
+						{...(ancestors.length && { fontWeight: 600 })}
 						whiteSpace="nowrap"
 					>
 						{category.title}

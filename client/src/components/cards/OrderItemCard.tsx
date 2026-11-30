@@ -69,7 +69,7 @@ export const OrderItemCard = (props: Props) => {
 		: undefined;
 
 	const basicInfo = (
-		<Stack gap={0}>
+		<Stack gap={0.5}>
 			<Text
 				{...CARD_TITLE_PROPS}
 				display="flex"
