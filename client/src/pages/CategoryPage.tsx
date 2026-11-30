@@ -2,7 +2,6 @@ import { Link, Stack } from '@chakra-ui/react';
 import { CategoryGrid } from '@client/components/collections/CategoryGrid';
 import { GridHeader } from '@client/components/collections/GridHeader';
 import { ListingGrid } from '@client/components/collections/ListingGrid';
-import { ShopGrid } from '@client/components/collections/ShopGrid';
 import { AppError } from '@client/components/feedback/AppError';
 import { SortFilterDrawer } from '@client/components/input/SortFilterDrawer';
 import { CategoryBreadcrumb } from '@client/components/navigation/CategoryBreadcrumb';
@@ -111,53 +110,36 @@ export const CategoryPage = () => {
 					isLoading={isLoading}
 				/>
 
-				<Stack gap={10}>
-					{!listingsError &&
-						(isLoading || shops.length > 0) && (
-							<ShopGrid
-								center
-								header={<GridHeader title="Makers" />}
-								shops={shops}
-								isLoading={isLoading}
-							/>
-						)}
-
-					{listingsError ? (
-						<AppError title={listingsError} />
-					) : (
-						<ListingGrid
-							center
-							listings={listingView.listings}
-							isLoading={
-								isLoading || listingView.isApplying
-							}
-							header={
-								<GridHeader title="All Items">
-									{(isLoading ||
-										listingView.listings.length >
-											0) && (
-										<SortFilterDrawer
-											options={
-												LISTING_SORT_LABELS
-											}
-											value={
-												listingView.sort.value
-											}
-											onChange={
-												listingView.sort
-													.onChange
-											}
-											priceFilter={
-												listingView.price
-											}
-										/>
-									)}
-								</GridHeader>
-							}
-							shops={shops}
-						/>
-					)}
-				</Stack>
+				{listingsError ? (
+					<AppError title={listingsError} />
+				) : (
+					<ListingGrid
+						center
+						listings={listingView.listings}
+						isLoading={
+							isLoading || listingView.isApplying
+						}
+						header={
+							<GridHeader title="All Items">
+								{(isLoading ||
+									listingView.listings.length >
+										0) && (
+									<SortFilterDrawer
+										options={LISTING_SORT_LABELS}
+										value={listingView.sort.value}
+										onChange={
+											listingView.sort.onChange
+										}
+										priceFilter={
+											listingView.price
+										}
+									/>
+								)}
+							</GridHeader>
+						}
+						shops={shops}
+					/>
+				)}
 			</Stack>
 		</Stack>
 	);
