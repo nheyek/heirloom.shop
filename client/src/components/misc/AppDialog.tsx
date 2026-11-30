@@ -55,12 +55,7 @@ export const AppDialog = ({
 						</Dialog.CloseTrigger>
 					)}
 				</Dialog.Header>
-				<Dialog.Body
-					pt={0}
-					pb={5}
-				>
-					{children}
-				</Dialog.Body>
+				<Dialog.Body>{children}</Dialog.Body>
 				{footer && <Dialog.Footer>{footer}</Dialog.Footer>}
 			</Dialog.Content>
 		</Dialog.Positioner>

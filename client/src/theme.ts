@@ -204,17 +204,20 @@ const selectRecipe = defineSlotRecipe({
 	},
 });
 
-const OVERLAY_HEADER_PADDING = 5;
-const OVERLAY_HEADER_GAP = 3;
 const OVERLAY_CLOSE_BUTTON_OFFSET = 3;
 
 const overlayTitleSlotRecipe = (slots: readonly string[]) =>
 	defineSlotRecipe({
 		slots: [...slots],
 		base: {
+			body: {
+				px: 5,
+				pb: 5,
+			},
 			header: {
-				gap: OVERLAY_HEADER_GAP,
-				p: OVERLAY_HEADER_PADDING,
+				px: 5,
+				pt: 5,
+				pb: 2.5,
 			},
 			closeTrigger: {
 				top: OVERLAY_CLOSE_BUTTON_OFFSET,

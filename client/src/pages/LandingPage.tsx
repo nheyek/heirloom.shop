@@ -18,7 +18,6 @@ import {
 	ShopCardData,
 } from '@heirloom/common/contract';
 import { useEffect, useState } from 'react';
-import { FaBookOpenReader } from 'react-icons/fa6';
 
 export const LandingPage = () => {
 	const [aboutOpen, setAboutOpen] = useState<boolean>(false);
@@ -118,7 +117,6 @@ export const LandingPage = () => {
 							<Button
 								onClick={() => setAboutOpen(true)}
 							>
-								<FaBookOpenReader />
 								Learn More
 							</Button>
 						</Stack>

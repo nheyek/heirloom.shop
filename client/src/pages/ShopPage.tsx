@@ -41,7 +41,7 @@ import {
 import { useEffect, useState } from 'react';
 import { IconType } from 'react-icons';
 import { FaHeart } from 'react-icons/fa';
-import { FaBookOpenReader, FaSliders } from 'react-icons/fa6';
+import { FaShop, FaSliders } from 'react-icons/fa6';
 import { useParams } from 'react-router-dom';
 
 const titleFontSize = {
@@ -257,7 +257,7 @@ export const ShopPage = () => {
 							>
 								{shopData?.profileRichText && (
 									<HeaderButton
-										icon={FaBookOpenReader}
+										icon={FaShop}
 										label="Learn More"
 										onClick={() =>
 											setAboutOpen(true)
