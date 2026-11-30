@@ -1,11 +1,4 @@
-import {
-	Button,
-	Heading,
-	Icon,
-	Span,
-	Stack,
-	Text,
-} from '@chakra-ui/react';
+import { Button, Heading, Span, Stack, Text } from '@chakra-ui/react';
 import { CategoryGrid } from '@client/components/collections/CategoryGrid';
 import { GridHeader } from '@client/components/collections/GridHeader';
 import { ListingGrid } from '@client/components/collections/ListingGrid';
@@ -25,7 +18,7 @@ import {
 	ShopCardData,
 } from '@heirloom/common/contract';
 import { useEffect, useState } from 'react';
-import { FaArrowUpRightFromSquare } from 'react-icons/fa6';
+import { FaBookOpenReader } from 'react-icons/fa6';
 
 export const LandingPage = () => {
 	const [aboutOpen, setAboutOpen] = useState<boolean>(false);
@@ -123,14 +116,9 @@ export const LandingPage = () => {
 								An exhibition of craftsmanship
 							</Text>
 							<Button
-								size="md"
 								onClick={() => setAboutOpen(true)}
 							>
-								<Icon
-									as={FaArrowUpRightFromSquare}
-									w={4}
-									h={4}
-								/>
+								<FaBookOpenReader />
 								Learn More
 							</Button>
 						</Stack>

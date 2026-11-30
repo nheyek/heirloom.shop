@@ -41,10 +41,8 @@ import {
 import { useEffect, useState } from 'react';
 import { IconType } from 'react-icons';
 import { FaHeart } from 'react-icons/fa';
-import { FaShop, FaSliders } from 'react-icons/fa6';
+import { FaBookOpenReader, FaSliders } from 'react-icons/fa6';
 import { useParams } from 'react-router-dom';
-
-const BANNER_TEXT_BUTTON_GAP = 5;
 
 const titleFontSize = {
 	base: 36,
@@ -259,8 +257,8 @@ export const ShopPage = () => {
 							>
 								{shopData?.profileRichText && (
 									<HeaderButton
-										icon={FaShop}
-										label="About"
+										icon={FaBookOpenReader}
+										label="Learn More"
 										onClick={() =>
 											setAboutOpen(true)
 										}
@@ -383,7 +381,6 @@ const HeaderButton = (props: {
 }) => (
 	<Button
 		size="lg"
-		fontSize={20}
 		variant="subtle"
 		onClick={props.onClick}
 	>
