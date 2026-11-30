@@ -136,10 +136,6 @@ export const CategoryPage = () => {
 													true,
 												)
 											}
-											w={{
-												base: '100%',
-												sm: 'fit-content',
-											}}
 										>
 											<FaSliders />
 											{SORT_FILTER_LABEL}
