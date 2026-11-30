@@ -1,4 +1,4 @@
-import { Breadcrumb, Icon, Link, Skeleton } from '@chakra-ui/react';
+import { Breadcrumb, Link, Skeleton } from '@chakra-ui/react';
 import { useCategories } from '@client/providers/CategoriesProvider';
 import { getCategoryPath } from '@client/utils/categoryUtils';
 import { Fragment } from 'react';
@@ -33,18 +33,14 @@ export const CategoryBreadcrumb = ({
 	return (
 		<Breadcrumb.Root my={1}>
 			<Breadcrumb.List
-				fontSize={24}
+				fontSize={28}
 				flexWrap="wrap"
 				rowGap={2}
 			>
 				<Breadcrumb.Item>
 					<Link asChild>
 						<RouterLink to="/">
-							<Icon
-								as={FaHouse}
-								w={6}
-								h={6}
-							/>
+							<FaHouse />
 						</RouterLink>
 					</Link>
 				</Breadcrumb.Item>
