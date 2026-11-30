@@ -3,13 +3,13 @@ import {
 	createListCollection,
 	Drawer,
 	HStack,
-	IconButton,
 	Portal,
 	Select,
 	Slider,
 	Span,
 	Stack,
 } from '@chakra-ui/react';
+import { SORT_FILTER_LABEL } from '@client/constants';
 import { SubHeading } from '@client/components/textDisplay/SubHeading';
 import {
 	PRICE_STEP_CENTS,
@@ -17,7 +17,6 @@ import {
 } from '@client/domain/listingFilter';
 import { formatCentsAsDollars } from '@heirloom/common/utils/priceDisplay';
 import { useEffect, useMemo, useState } from 'react';
-import { FaSliders } from 'react-icons/fa6';
 
 export type PriceFilter = {
 	bounds: PriceRange;
@@ -73,12 +72,13 @@ type Props<T extends string> = {
 	value: T;
 	onChange: (value: T) => void;
 	priceFilter?: PriceFilter | null;
+	open: boolean;
+	onOpenChange: (open: boolean) => void;
 };
 
 export const SortFilterDrawer = <T extends string>(
 	props: Props<T>,
 ) => {
-	const [isOpen, setIsOpen] = useState(false);
 	const sortCollection = useMemo(
 		() =>
 			createListCollection({
@@ -94,16 +94,9 @@ export const SortFilterDrawer = <T extends string>(
 
 	return (
 		<>
-			<IconButton
-				variant="subtle"
-				onClick={() => setIsOpen(true)}
-				size="xl"
-			>
-				<FaSliders />
-			</IconButton>
 			<Drawer.Root
-				open={isOpen}
-				onOpenChange={(e) => setIsOpen(e.open)}
+				open={props.open}
+				onOpenChange={(e) => props.onOpenChange(e.open)}
 				placement="end"
 				size="xs"
 			>
@@ -111,7 +104,9 @@ export const SortFilterDrawer = <T extends string>(
 				<Drawer.Positioner>
 					<Drawer.Content>
 						<Drawer.Header pb={0}>
-							<Drawer.Title>Filter & Sort</Drawer.Title>
+							<Drawer.Title>
+								{SORT_FILTER_LABEL}
+							</Drawer.Title>
 							<Drawer.CloseTrigger asChild>
 								<CloseButton />
 							</Drawer.CloseTrigger>

@@ -1,11 +1,10 @@
-import { Link, Stack } from '@chakra-ui/react';
+import { Button, Flex, Link, Stack } from '@chakra-ui/react';
 import { CategoryGrid } from '@client/components/collections/CategoryGrid';
-import { GridHeader } from '@client/components/collections/GridHeader';
 import { ListingGrid } from '@client/components/collections/ListingGrid';
 import { AppError } from '@client/components/feedback/AppError';
 import { SortFilterDrawer } from '@client/components/input/SortFilterDrawer';
 import { CategoryBreadcrumb } from '@client/components/navigation/CategoryBreadcrumb';
-import { STANDARD_PAGE_SECTION_GAP } from '@client/constants';
+import { SORT_FILTER_LABEL } from '@client/constants';
 import { LISTING_SORT_LABELS } from '@client/domain/listingSort';
 import { useApiClient } from '@client/hooks/useApiClient';
 import { useListingView } from '@client/hooks/useListingView';
@@ -17,6 +16,7 @@ import {
 	ShopCardData,
 } from '@heirloom/common/contract';
 import { useEffect, useState } from 'react';
+import { FaSliders } from 'react-icons/fa6';
 import { useNavigate, useParams } from 'react-router-dom';
 
 export const CategoryPage = () => {
@@ -33,6 +33,7 @@ export const CategoryPage = () => {
 		useCategories();
 	const subcategories = getChildCategories(id);
 
+	const [sortFilterOpen, setSortFilterOpen] = useState(false);
 	const [listings, setListings] = useState<ListingCardData[]>([]);
 	const [shops, setShops] = useState<ShopCardData[]>([]);
 	const [listingsLoading, setListingsLoading] = useState(true);
@@ -97,18 +98,20 @@ export const CategoryPage = () => {
 			width="100%"
 		>
 			<Stack
-				gap={STANDARD_PAGE_SECTION_GAP}
+				gap={10}
 				alignSelf="center"
 				maxW="100%"
 			>
-				<CategoryBreadcrumb
-					categoryId={id}
-					isLoading={isLoading}
-				/>
-				<CategoryGrid
-					categories={subcategories}
-					isLoading={isLoading}
-				/>
+				<Stack gap={5}>
+					<CategoryBreadcrumb
+						categoryId={id}
+						isLoading={isLoading}
+					/>
+					<CategoryGrid
+						categories={subcategories}
+						isLoading={isLoading}
+					/>
+				</Stack>
 
 				{listingsError ? (
 					<AppError title={listingsError} />
@@ -120,22 +123,45 @@ export const CategoryPage = () => {
 							isLoading || listingView.isApplying
 						}
 						header={
-							<GridHeader title="All Items">
+							<Flex>
 								{(isLoading ||
 									listingView.listings.length >
 										0) && (
-									<SortFilterDrawer
-										options={LISTING_SORT_LABELS}
-										value={listingView.sort.value}
-										onChange={
-											listingView.sort.onChange
-										}
-										priceFilter={
-											listingView.price
-										}
-									/>
+									<>
+										<Button
+											variant="subtle"
+											size="lg"
+											onClick={() =>
+												setSortFilterOpen(
+													true,
+												)
+											}
+										>
+											<FaSliders />
+											{SORT_FILTER_LABEL}
+										</Button>
+										<SortFilterDrawer
+											options={
+												LISTING_SORT_LABELS
+											}
+											value={
+												listingView.sort.value
+											}
+											onChange={
+												listingView.sort
+													.onChange
+											}
+											priceFilter={
+												listingView.price
+											}
+											open={sortFilterOpen}
+											onOpenChange={
+												setSortFilterOpen
+											}
+										/>
+									</>
 								)}
-							</GridHeader>
+							</Flex>
 						}
 						shops={shops}
 					/>

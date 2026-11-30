@@ -3,6 +3,7 @@ import {
 	Box,
 	Button,
 	HStack,
+	IconButton,
 	Skeleton,
 	Stack,
 	Text,
@@ -40,7 +41,7 @@ import {
 import { useEffect, useState } from 'react';
 import { IconType } from 'react-icons';
 import { FaHeart } from 'react-icons/fa';
-import { FaShop } from 'react-icons/fa6';
+import { FaShop, FaSliders } from 'react-icons/fa6';
 import { useParams } from 'react-router-dom';
 
 const BANNER_TEXT_BUTTON_GAP = 5;
@@ -54,6 +55,7 @@ const titleFontSize = {
 export const ShopPage = () => {
 	const { id } = useParams<{ id: string }>();
 	const [aboutOpen, setAboutOpen] = useState(false);
+	const [sortFilterOpen, setSortFilterOpen] = useState(false);
 
 	const apiClient = useApiClient();
 	const { isFavoritedShop, toggleFavoriteShop } = useFavorites();
@@ -331,16 +333,38 @@ export const ShopPage = () => {
 								{(isLoading ||
 									listingView.listings.length >
 										0) && (
-									<SortFilterDrawer
-										options={LISTING_SORT_LABELS}
-										value={listingView.sort.value}
-										onChange={
-											listingView.sort.onChange
-										}
-										priceFilter={
-											listingView.price
-										}
-									/>
+									<>
+										<IconButton
+											variant="subtle"
+											size="xl"
+											onClick={() =>
+												setSortFilterOpen(
+													true,
+												)
+											}
+										>
+											<FaSliders />
+										</IconButton>
+										<SortFilterDrawer
+											options={
+												LISTING_SORT_LABELS
+											}
+											value={
+												listingView.sort.value
+											}
+											onChange={
+												listingView.sort
+													.onChange
+											}
+											priceFilter={
+												listingView.price
+											}
+											open={sortFilterOpen}
+											onOpenChange={
+												setSortFilterOpen
+											}
+										/>
+									</>
 								)}
 							</GridHeader>
 						}
