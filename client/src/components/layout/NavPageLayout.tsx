@@ -54,7 +54,7 @@ const Sidebar = ({ navItems }: SidebarProps) => {
 			gap={2}
 			p={3}
 			w={SIDEBAR_WIDTH}
-			display={{ base: 'none', md: 'flex' }}
+			display={{ base: 'none', sm: 'flex' }}
 			position="sticky"
 			alignSelf="flex-start"
 			top={NAVBAR_HEIGHT}
@@ -69,26 +69,22 @@ const Sidebar = ({ navItems }: SidebarProps) => {
 						key={route}
 					>
 						<HStack
-							gap={3}
-							px={4}
-							py={3}
+							gap={4}
+							p={4}
 							borderRadius="md"
 							bg={isActive ? 'gray.100' : 'transparent'}
 							_hover={{
-								bg: isActive ? 'gray.100' : 'gray.50',
+								bg: isActive ? 'gray.200' : 'gray.50',
 							}}
 							transition="background 0.15s"
-							fontSize={20}
-							fontWeight={isActive ? 500 : 400}
 							color={isActive ? 'black' : 'gray.700'}
+							fontSize={22}
 						>
-							<Box
-								fontSize={20}
-								flexShrink={0}
-							>
-								<Icon />
-							</Box>
-							<Text>{label}</Text>
+							<Icon />
+
+							<Span fontWeight={isActive ? 500 : 400}>
+								{label}
+							</Span>
 						</HStack>
 					</RouterLink>
 				);

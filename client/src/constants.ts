@@ -93,6 +93,7 @@ export const CLIENT_ROUTES = {
 	messages: 'messages',
 	new: 'new',
 	settings: 'settings',
+	account: 'account',
 };
 
 export enum StorageKey {

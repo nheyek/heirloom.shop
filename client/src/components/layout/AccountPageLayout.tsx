@@ -1,12 +1,12 @@
 import { CLIENT_ROUTES } from '@client/constants';
 import { FaHeart } from 'react-icons/fa';
-import { FaScroll } from 'react-icons/fa6';
+import { FaCircleUser, FaScroll } from 'react-icons/fa6';
 import { NavPageLayout, SidebarNavItem } from './NavPageLayout';
 
 const NAV_ITEMS: SidebarNavItem[] = [
 	{
 		label: 'Favorites',
-		title: 'Favorites',
+		title: 'Your Favorites',
 		icon: FaHeart,
 		route: CLIENT_ROUTES.favorites,
 		children: [
@@ -19,6 +19,12 @@ const NAV_ITEMS: SidebarNavItem[] = [
 		title: 'Your Orders',
 		icon: FaScroll,
 		route: CLIENT_ROUTES.orders,
+	},
+	{
+		label: 'Account',
+		title: 'Account',
+		icon: FaCircleUser,
+		route: CLIENT_ROUTES.account,
 	},
 ];
 
