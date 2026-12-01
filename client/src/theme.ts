@@ -217,7 +217,7 @@ const overlayTitleSlotRecipe = (slots: readonly string[]) =>
 			header: {
 				px: 5,
 				pt: 5,
-				pb: 2.5,
+				pb: 3,
 			},
 			closeTrigger: {
 				top: OVERLAY_CLOSE_BUTTON_OFFSET,

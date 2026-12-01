@@ -7,10 +7,7 @@ import { Navigate, useParams } from 'react-router-dom';
 
 import { ShopManagerProvider } from '@client/providers/ShopManagerProvider';
 import { FaShop } from 'react-icons/fa6';
-import {
-	PageWithNavLayout,
-	SidebarNavItem,
-} from './PageWithNavLayout';
+import { NavPageLayout, SidebarNavItem } from './NavPageLayout';
 
 const getNavItems = (shortId: string): SidebarNavItem[] => [
 	{
@@ -73,7 +70,7 @@ export const ShopManagerPageLayout = () => {
 
 	return (
 		<ShopManagerProvider>
-			<PageWithNavLayout navItems={getNavItems(shortId)} />
+			<NavPageLayout navItems={getNavItems(shortId)} />
 		</ShopManagerProvider>
 	);
 };

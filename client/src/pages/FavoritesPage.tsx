@@ -5,6 +5,7 @@ import { ShopGrid } from '@client/components/collections/ShopGrid';
 import { AppError } from '@client/components/feedback/AppError';
 import {
 	CLIENT_ROUTES,
+	FavoritesTab,
 	SIDEBAR_CARD_GRID_COLUMNS,
 } from '@client/constants';
 import { useApiClient } from '@client/hooks/useApiClient';
@@ -15,7 +16,7 @@ import {
 	ShopCardData,
 } from '@heirloom/common/contract';
 import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 
 export const FavoritesPage = () => {
 	const {
@@ -24,12 +25,17 @@ export const FavoritesPage = () => {
 		isLoading: authIsLoading,
 	} = useAuth0();
 	const apiClient = useApiClient();
-	const navigate = useNavigate();
-	const { tab } = useParams<{ tab: string }>();
-	const activeTab =
-		tab === CLIENT_ROUTES.shops
-			? CLIENT_ROUTES.shops
-			: CLIENT_ROUTES.listings;
+	const location = useLocation();
+	const requestedTab = location.state as FavoritesTab | null;
+	const [activeTab, setActiveTab] = useState<FavoritesTab>(
+		requestedTab ?? FavoritesTab.Listings,
+	);
+
+	useEffect(() => {
+		if (requestedTab) {
+			setActiveTab(requestedTab);
+		}
+	}, [location.key]);
 
 	const [listings, setListings] = useState<ListingCardData[]>([]);
 	const [listingShops, setListingShops] = useState<ShopCardData[]>(
@@ -81,27 +87,27 @@ export const FavoritesPage = () => {
 		<Tabs.Root
 			value={activeTab}
 			onValueChange={({ value }) =>
-				navigate(`/${CLIENT_ROUTES.favorites}/${value}`)
+				setActiveTab(value as FavoritesTab)
 			}
 			variant="subtle"
 			size="lg"
 		>
 			<Tabs.List>
 				<Tabs.Trigger
-					value={CLIENT_ROUTES.listings}
+					value={FavoritesTab.Listings}
 					fontSize={20}
 				>
 					Listings
 				</Tabs.Trigger>
 				<Tabs.Trigger
-					value={CLIENT_ROUTES.shops}
+					value={FavoritesTab.Shops}
 					fontSize={20}
 				>
 					Shops
 				</Tabs.Trigger>
 			</Tabs.List>
 
-			<Tabs.Content value={CLIENT_ROUTES.shops}>
+			<Tabs.Content value={FavoritesTab.Shops}>
 				{!isLoading && shops.length === 0 ? (
 					<Text fontSize={20}>
 						You haven't favorited any shops yet.
@@ -115,7 +121,7 @@ export const FavoritesPage = () => {
 				)}
 			</Tabs.Content>
 
-			<Tabs.Content value={CLIENT_ROUTES.listings}>
+			<Tabs.Content value={FavoritesTab.Listings}>
 				{!isLoading && listings.length === 0 ? (
 					<Text fontSize={20}>
 						You haven't favorited any listings yet.

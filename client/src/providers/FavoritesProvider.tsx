@@ -1,5 +1,9 @@
 import { useAuth0 } from '@auth0/auth0-react';
-import { CLIENT_ROUTES, StorageKey } from '@client/constants';
+import {
+	CLIENT_ROUTES,
+	FavoritesTab,
+	StorageKey,
+} from '@client/constants';
 import { useApiClient } from '@client/hooks/useApiClient';
 import { toastInfo, toastSuccess } from '@client/toaster';
 import { callApi } from '@client/utils/apiUtils';
@@ -157,9 +161,9 @@ export const FavoritesProvider = (props: {
 				action: {
 					label: 'View',
 					onClick: () =>
-						navigate(
-							`/${CLIENT_ROUTES.favorites}/${CLIENT_ROUTES.shops}`,
-						),
+						navigate(`/${CLIENT_ROUTES.favorites}`, {
+							state: FavoritesTab.Shops,
+						}),
 				},
 			});
 		}
@@ -220,9 +224,9 @@ export const FavoritesProvider = (props: {
 				action: {
 					label: 'View',
 					onClick: () =>
-						navigate(
-							`/${CLIENT_ROUTES.favorites}/${CLIENT_ROUTES.listings}`,
-						),
+						navigate(`/${CLIENT_ROUTES.favorites}`, {
+							state: FavoritesTab.Listings,
+						}),
 				},
 			});
 		}

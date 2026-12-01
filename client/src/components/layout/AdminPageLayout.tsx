@@ -4,10 +4,7 @@ import { CLIENT_ROUTES } from '@client/constants';
 import { useUserInfo } from '@client/providers/UserProvider';
 import { FaChartSimple, FaScroll, FaShop } from 'react-icons/fa6';
 import { useNavigate } from 'react-router-dom';
-import {
-	PageWithNavLayout,
-	SidebarNavItem,
-} from './PageWithNavLayout';
+import { NavPageLayout, SidebarNavItem } from './NavPageLayout';
 
 const NAV_ITEMS: SidebarNavItem[] = [
 	{
@@ -62,5 +59,5 @@ export const AdminPageLayout = () => {
 		);
 	}
 
-	return <PageWithNavLayout navItems={NAV_ITEMS} />;
+	return <NavPageLayout navItems={NAV_ITEMS} />;
 };

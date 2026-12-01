@@ -55,7 +55,7 @@ export const ShopCard = (props: ShopCardData) => {
 			</RouterLink>
 			<Card.Body
 				p={3}
-				gap={1}
+				gap={1.5}
 			>
 				<Stack gap={0.5}>
 					<RouterLink to={shopUrl}>

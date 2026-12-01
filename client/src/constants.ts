@@ -71,6 +71,11 @@ export const MAX_IMAGE_SIZE_MB = 5;
 export const STANDARD_THUMBNAIL_WIDTH = 225;
 export const STANDARD_THUMBNAIL_GAP = 3;
 
+export enum FavoritesTab {
+	Listings = 'listings',
+	Shops = 'shops',
+}
+
 export const CLIENT_ROUTES = {
 	admin: 'admin',
 	category: 'category',

@@ -137,7 +137,7 @@ const MobileNav = ({ navItems }: MobileNavProps) => {
 	const match = getActiveNavMatch(navItems, pathname);
 
 	return (
-		<Box display={{ base: 'block', md: 'none' }}>
+		<Box display={{ base: 'block', sm: 'none' }}>
 			<Menu.Root
 				onSelect={(details) => navigate(`/${details.value}`)}
 				positioning={{ sameWidth: true }}
@@ -228,7 +228,7 @@ const PageHeading = ({ navItems }: PageHeadingProps) => {
 	}
 
 	return (
-		<MultiLineHeading>
+		<MultiLineHeading size="xl">
 			<Link
 				asChild
 				fontWeight={400}
@@ -252,7 +252,7 @@ type PageLayoutProps = {
 	navItems: SidebarNavItem[];
 };
 
-export const PageWithNavLayout = ({ navItems }: PageLayoutProps) => (
+export const NavPageLayout = ({ navItems }: PageLayoutProps) => (
 	<HStack
 		alignItems="stretch"
 		gap={0}
@@ -270,7 +270,7 @@ export const PageWithNavLayout = ({ navItems }: PageLayoutProps) => (
 				w="100%"
 			>
 				<MobileNav navItems={navItems} />
-				<Box display={{ base: 'none', md: 'block' }}>
+				<Box display={{ base: 'none', sm: 'block' }}>
 					<PageHeading navItems={navItems} />
 				</Box>
 				<Outlet />

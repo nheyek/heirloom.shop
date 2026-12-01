@@ -258,7 +258,7 @@ export const ShopPage = () => {
 								{shopData?.profileRichText && (
 									<HeaderButton
 										icon={FaShop}
-										label="Learn More"
+										label="Information"
 										onClick={() =>
 											setAboutOpen(true)
 										}
