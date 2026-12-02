@@ -205,6 +205,8 @@ const selectRecipe = defineSlotRecipe({
 });
 
 const OVERLAY_CLOSE_BUTTON_OFFSET = 3;
+const OVERLAY_HEADER_PADDING_X = 5;
+const OVERLAY_HEADER_PADDING_TOP = 5;
 
 const overlayTitleSlotRecipe = (slots: readonly string[]) =>
 	defineSlotRecipe({
@@ -215,14 +217,20 @@ const overlayTitleSlotRecipe = (slots: readonly string[]) =>
 				pb: 5,
 			},
 			header: {
-				px: 5,
-				pt: 5,
+				px: OVERLAY_HEADER_PADDING_X,
+				pt: OVERLAY_HEADER_PADDING_TOP,
 				pb: 3,
 			},
 			closeTrigger: {
-				top: OVERLAY_CLOSE_BUTTON_OFFSET,
-				insetEnd: OVERLAY_CLOSE_BUTTON_OFFSET,
+				position: 'static',
+				alignSelf: 'flex-start',
 				flexShrink: 0,
+				mt:
+					OVERLAY_CLOSE_BUTTON_OFFSET -
+					OVERLAY_HEADER_PADDING_TOP,
+				me:
+					OVERLAY_CLOSE_BUTTON_OFFSET -
+					OVERLAY_HEADER_PADDING_X,
 				_icon: {
 					w: 6,
 					h: 6,

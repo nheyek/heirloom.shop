@@ -255,15 +255,6 @@ export const ShopPage = () => {
 								gap={BUTTON_GAP}
 								flexShrink={0}
 							>
-								{shopData?.profileRichText && (
-									<HeaderButton
-										icon={FaShop}
-										label="Information"
-										onClick={() =>
-											setAboutOpen(true)
-										}
-									/>
-								)}
 								<HeaderButton
 									icon={FaHeart}
 									label={
@@ -287,6 +278,15 @@ export const ShopPage = () => {
 										toggleFavoriteShop(shopData)
 									}
 								/>
+								{shopData?.profileRichText && (
+									<HeaderButton
+										icon={FaShop}
+										label="Information"
+										onClick={() =>
+											setAboutOpen(true)
+										}
+									/>
+								)}
 							</HStack>
 						</Stack>
 					</Box>
