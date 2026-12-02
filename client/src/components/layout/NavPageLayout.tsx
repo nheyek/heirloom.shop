@@ -77,12 +77,12 @@ const Sidebar = ({ navItems }: SidebarProps) => {
 								bg: isActive ? 'gray.200' : 'gray.50',
 							}}
 							transition="background 0.15s"
-							color={isActive ? 'gray.800' : 'gray.600'}
+							color={isActive ? 'gray.900' : 'gray.700'}
 							fontSize={22}
 						>
 							<Icon />
 
-							<Span fontWeight={isActive ? 500 : 500}>
+							<Span fontWeight={isActive ? 500 : 400}>
 								{label}
 							</Span>
 						</HStack>
