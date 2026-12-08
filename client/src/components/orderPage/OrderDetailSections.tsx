@@ -2,7 +2,7 @@ import {
 	Flex,
 	HStack,
 	Link,
-	List,
+	Separator,
 	Skeleton,
 	Stack,
 	Text,
@@ -10,12 +10,7 @@ import {
 	useBreakpointValue,
 } from '@chakra-ui/react';
 import { OrderItemCard } from '@client/components/cards/OrderItemCard';
-import { InfoPopover } from '@client/components/misc/InfoPopover';
-import {
-	CARD_WIDTH,
-	Layout,
-	SANS_FONT_FAMILY,
-} from '@client/constants';
+import { CARD_WIDTH, Layout } from '@client/constants';
 import { useOrderItemCardLayout } from '@client/hooks/useOrderItemCardLayout';
 import { DISPLAY_FONT_FAMILY } from '@client/theme';
 import { formatDateLong } from '@client/utils/dateUtils';
@@ -33,9 +28,7 @@ import { formatShippingAddress } from '@heirloom/common/utils/shippingAddress';
 import { getShipmentTrackingUrl } from '@heirloom/common/utils/shippingTracking';
 import { capitalize } from '@heirloom/common/utils/stringUtils';
 import { IconType } from 'react-icons';
-import { FaCheck } from 'react-icons/fa';
 import {
-	FaBox,
 	FaCcAmex,
 	FaCcApplePay,
 	FaCcDinersClub,
@@ -43,6 +36,7 @@ import {
 	FaCcJcb,
 	FaCcMastercard,
 	FaCcVisa,
+	FaCircleCheck,
 	FaCreditCard,
 	FaTruck,
 } from 'react-icons/fa6';
@@ -54,7 +48,7 @@ const TIMELINE_SKELETON_HEIGHT = 90;
 
 const TIMELINE_STATUS_ICONS: Partial<Record<OrderStatus, IconType>> =
 	{
-		[OrderStatus.CONFIRMED]: FaCheck,
+		[OrderStatus.CONFIRMED]: FaCircleCheck,
 		[OrderStatus.SHIPPED]: FaTruck,
 	};
 
@@ -72,48 +66,6 @@ export const SectionHeading = ({
 	</Text>
 );
 
-const ShipmentsPopoverContent = ({
-	shipments,
-}: {
-	shipments: Shipment[];
-}) => (
-	<Stack gap={2}>
-		<Text
-			fontFamily={DISPLAY_FONT_FAMILY}
-			fontSize={20}
-			fontWeight={500}
-		>
-			Tracking
-		</Text>
-
-		<List.Root
-			gap={2}
-			variant="plain"
-		>
-			{shipments.map((shipment, i) => (
-				<List.Item>
-					<HStack
-						gap={1}
-						key={i}
-					>
-						<List.Indicator asChild>
-							<FaBox />
-						</List.Indicator>
-						<Link
-							href={getShipmentTrackingUrl(shipment)}
-							target="_blank"
-							fontFamily={SANS_FONT_FAMILY}
-							fontSize={16}
-						>
-							{shipment.tracking}
-						</Link>
-					</HStack>
-				</List.Item>
-			))}
-		</List.Root>
-	</Stack>
-);
-
 export const OrderDetailTimeline = ({
 	timeline,
 	shipments,
@@ -126,17 +78,25 @@ export const OrderDetailTimeline = ({
 	return (
 		<Timeline.Root
 			size="xl"
-			variant="outline"
+			variant="plain"
 		>
 			{timeline.map((entry, i) => {
 				const Icon = TIMELINE_STATUS_ICONS[entry.status];
 				return (
 					<Timeline.Item key={i}>
 						<Timeline.Connector>
-							<Timeline.Separator />
 							<Timeline.Indicator>
-								{Icon && <Icon size={16} />}
+								{Icon && <Icon size={22} />}
 							</Timeline.Indicator>
+							{i !== timeline.length - 1 && (
+								<Separator
+									my={1}
+									orientation="vertical"
+									size="md"
+									h={10}
+									justifySelf="center"
+								/>
+							)}
 						</Timeline.Connector>
 						<Timeline.Content>
 							<Timeline.Title
@@ -145,19 +105,28 @@ export const OrderDetailTimeline = ({
 								alignItems="center"
 							>
 								{capitalize(entry.status)}
-								{entry.status ===
-									OrderStatus.SHIPPED &&
-									shipments.length > 0 && (
-										<InfoPopover maxWidth={375}>
-											<ShipmentsPopoverContent
-												shipments={shipments}
-											/>
-										</InfoPopover>
-									)}
 							</Timeline.Title>
-							<Timeline.Description fontSize={20}>
-								{formatDateLong(entry.timestamp)}
-								{entry.info && ` — ${entry.info}`}
+							<Timeline.Description gap={2}>
+								<Stack fontSize={20}>
+									{formatDateLong(entry.timestamp)}
+
+									{entry.status ===
+										OrderStatus.SHIPPED &&
+										shipments.map((shipment) => (
+											<Link
+												key={
+													shipment.tracking
+												}
+												href={getShipmentTrackingUrl(
+													shipment,
+												)}
+												alignSelf="start"
+												target="_blank"
+											>
+												{shipment.tracking}
+											</Link>
+										))}
+								</Stack>
 							</Timeline.Description>
 						</Timeline.Content>
 					</Timeline.Item>
