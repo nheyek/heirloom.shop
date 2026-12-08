@@ -114,6 +114,7 @@ export const OrderDetailTimeline = ({
 										OrderStatus.SHIPPED &&
 										shipments.map((shipment) => (
 											<Link
+												color="inherit"
 												key={
 													shipment.tracking
 												}
