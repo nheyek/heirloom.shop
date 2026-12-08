@@ -4,7 +4,11 @@ import { CLIENT_ROUTES } from '@client/constants';
 import { useUserInfo } from '@client/providers/UserProvider';
 import { FaChartSimple, FaScroll, FaShop } from 'react-icons/fa6';
 import { useNavigate } from 'react-router-dom';
-import { NavPageLayout, SidebarNavItem } from './NavPageLayout';
+import {
+	NavPageLayout,
+	numericIdSubLabel,
+	SidebarNavItem,
+} from './NavPageLayout';
 
 const NAV_ITEMS: SidebarNavItem[] = [
 	{
@@ -18,6 +22,7 @@ const NAV_ITEMS: SidebarNavItem[] = [
 		title: 'Orders',
 		icon: FaScroll,
 		route: `${CLIENT_ROUTES.admin}/${CLIENT_ROUTES.orders}`,
+		subLabel: numericIdSubLabel,
 	},
 	{
 		label: 'Analytics',

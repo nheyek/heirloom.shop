@@ -29,17 +29,14 @@ import {
 	useNavigate,
 } from 'react-router-dom';
 
-export type SidebarNavChild = {
-	path: string;
-	label: string;
-};
+export const numericIdSubLabel = (id: string) => `#${id}`;
 
 export type SidebarNavItem = {
 	label: string;
 	title: string;
 	icon: IconType;
 	route: string;
-	children?: SidebarNavChild[];
+	subLabel?: (subPath: string) => string;
 };
 
 type SidebarProps = {
@@ -111,11 +108,10 @@ const getActiveNavMatch = (
 		pathname.startsWith(`/${route}/`),
 	);
 	if (parentMatch) {
-		const subId = pathname.slice(`/${parentMatch.route}/`.length);
-		const subLabel =
-			parentMatch.children?.find(({ path }) =>
-				path.startsWith(':') ? true : path === subId,
-			)?.label ?? subId;
+		const subPath = pathname.slice(
+			`/${parentMatch.route}/`.length,
+		);
+		const subLabel = parentMatch.subLabel?.(subPath) ?? subPath;
 		return { navItem: parentMatch, subLabel };
 	}
 

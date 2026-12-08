@@ -21,10 +21,10 @@ const getNavItems = (shortId: string): SidebarNavItem[] => [
 		title: 'Listings',
 		icon: IoGrid,
 		route: `${CLIENT_ROUTES.shop}/${shortId}/${CLIENT_ROUTES.manage}/${CLIENT_ROUTES.listings}`,
-		children: [
-			{ path: CLIENT_ROUTES.new, label: 'New Listing' },
-			{ path: ':shortId', label: 'Edit Listing' },
-		],
+		subLabel: (subPath) =>
+			subPath === CLIENT_ROUTES.new
+				? 'New Listing'
+				: 'Edit Listing',
 	},
 ];
 

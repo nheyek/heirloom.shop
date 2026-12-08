@@ -103,7 +103,7 @@ export const FavoritesPage = () => {
 					value={FavoritesTab.Shops}
 					fontSize={20}
 				>
-					Shops
+					Makers
 				</Tabs.Trigger>
 			</Tabs.List>
 
