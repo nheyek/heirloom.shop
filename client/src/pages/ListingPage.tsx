@@ -48,7 +48,6 @@ import { useShareListing } from '@client/hooks/useShareListing';
 import { useCategories } from '@client/providers/CategoriesProvider';
 import { useFavorites } from '@client/providers/FavoritesProvider';
 import { useShoppingCart } from '@client/providers/ShoppingCartProvider';
-import { DISPLAY_FONT_FAMILY } from '@client/theme';
 import { toastSuccess } from '@client/toaster';
 import { listingImageUrl } from '@client/utils/imageUtils';
 import { getListingDataForCart } from '@client/utils/mappers';
@@ -63,7 +62,7 @@ import {
 	FaPlusCircle,
 	FaShareAlt,
 } from 'react-icons/fa';
-import { FaCheck, FaShop } from 'react-icons/fa6';
+import { FaCheck } from 'react-icons/fa6';
 import { RxDotFilled } from 'react-icons/rx';
 import { useNavigate, useParams } from 'react-router-dom';
 
@@ -236,24 +235,19 @@ export const ListingPage = () => {
 										{listingData?.title}
 									</MultiLineHeading>
 
-									<HStack
-										fontWeight={500}
-										fontSize={24}
-										fontFamily={
-											DISPLAY_FONT_FAMILY
+									<Link
+										asChild
+										alignSelf="flex-start"
+										onClick={() =>
+											navigate(
+												`/${CLIENT_ROUTES.shop}/${listingData?.shopShortId}`,
+											)
 										}
 									>
-										<FaShop size={22} />
-										<Link
-											onClick={() =>
-												navigate(
-													`/${CLIENT_ROUTES.shop}/${listingData?.shopShortId}`,
-												)
-											}
-										>
+										<MultiLineHeading size="xs">
 											{listingData?.shopTitle}
-										</Link>
-									</HStack>
+										</MultiLineHeading>
+									</Link>
 								</Stack>
 
 								<Text>{listingData?.subtitle}</Text>
