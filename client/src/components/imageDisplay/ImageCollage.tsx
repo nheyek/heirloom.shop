@@ -36,7 +36,14 @@ export const collageGridProps = (
 	mx: 'auto',
 	gap: COLLAGE_GAP,
 	gridTemplateRows: `repeat(${THUMBNAIL_ROWS}, ${THUMBNAIL_HEIGHT}px)`,
-	gridTemplateColumns: `${COLLAGE_HEIGHT * aspectRatio}px repeat(${numThumbnailColumns}, ${THUMBNAIL_HEIGHT * aspectRatio}px)`,
+	gridTemplateColumns: [
+		`${COLLAGE_HEIGHT * aspectRatio}px`,
+		...(numThumbnailColumns > 0
+			? [
+					`repeat(${numThumbnailColumns}, ${THUMBNAIL_HEIGHT * aspectRatio}px)`,
+				]
+			: []),
+	].join(' '),
 });
 
 type Props = {
