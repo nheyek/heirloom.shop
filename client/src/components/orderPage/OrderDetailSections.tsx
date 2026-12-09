@@ -84,7 +84,10 @@ export const OrderDetailTimeline = ({
 				const Icon = TIMELINE_STATUS_ICONS[entry.status];
 				return (
 					<Timeline.Item key={i}>
-						<Timeline.Connector>
+						<Timeline.Connector
+							display="flex"
+							flexDirection="column"
+						>
 							<Timeline.Indicator>
 								{Icon && <Icon size={22} />}
 							</Timeline.Indicator>
@@ -93,8 +96,8 @@ export const OrderDetailTimeline = ({
 									my={1}
 									orientation="vertical"
 									size="md"
-									h={10}
-									justifySelf="center"
+									flex={1}
+									alignSelf="center"
 								/>
 							)}
 						</Timeline.Connector>
