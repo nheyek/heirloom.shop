@@ -25,6 +25,7 @@ import { usePersonalization } from '@client/components/listingPage/usePersonaliz
 import { useVariationSelection } from '@client/components/listingPage/useVariationSelection';
 import { VariationSelect } from '@client/components/listingPage/VariationSelect';
 import { MultiLineHeading } from '@client/components/textDisplay/MultiLineHeading';
+import { SubHeading } from '@client/components/textDisplay/SubHeading';
 import {
 	BUTTON_GAP,
 	CLIENT_ROUTES,
@@ -244,9 +245,9 @@ export const ListingPage = () => {
 											)
 										}
 									>
-										<MultiLineHeading size="xs">
+										<SubHeading size="xl">
 											{listingData?.shopTitle}
-										</MultiLineHeading>
+										</SubHeading>
 									</Link>
 								</Stack>
 

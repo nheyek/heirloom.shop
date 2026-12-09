@@ -12,11 +12,11 @@ import {
 import {
 	BADGE_OVERLAY_PROPS,
 	BadgeOverlay,
-	CARD_SHOP_TITLE_PROPS,
 	CARD_TITLE_PROPS,
 } from '@client/components/cards/ListingCard';
 import { MultiImage } from '@client/components/imageDisplay/MultiImage';
 import { PriceTag } from '@client/components/textDisplay/PriceTag';
+import { SubHeading } from '@client/components/textDisplay/SubHeading';
 import {
 	CARD_WIDTH,
 	Layout,
@@ -91,12 +91,12 @@ export const OrderItemCard = (props: Props) => {
 			</Text>
 
 			{props.item.shopName && (
-				<Text
-					{...CARD_SHOP_TITLE_PROPS}
+				<SubHeading
+					size="sm"
 					truncate
 				>
 					{props.item.shopName}
-				</Text>
+				</SubHeading>
 			)}
 		</Stack>
 	);

@@ -14,6 +14,7 @@ import {
 import { AppImage } from '@client/components/imageDisplay/AppImage';
 import { ImagePlaceholder } from '@client/components/imageDisplay/ImagePlaceholder';
 import { PriceTag } from '@client/components/textDisplay/PriceTag';
+import { SubHeading } from '@client/components/textDisplay/SubHeading';
 import {
 	CARD_WIDTH,
 	CLIENT_ROUTES,
@@ -56,12 +57,6 @@ export const CARD_TITLE_PROPS: TextProps = {
 	fontSize: 24,
 	fontWeight: 600,
 	fontFamily: DISPLAY_FONT_FAMILY,
-};
-
-export const CARD_SHOP_TITLE_PROPS: TextProps = {
-	fontSize: 20,
-	fontFamily: DISPLAY_FONT_FAMILY,
-	fontWeight: 500,
 };
 
 export type ListingCardIconMenuItem = {
@@ -206,13 +201,12 @@ export const ListingCard = ({
 								to={`/${CLIENT_ROUTES.shop}/${props.shopShortId}`}
 							>
 								<Link asChild>
-									<Text
-										{...CARD_SHOP_TITLE_PROPS}
+									<SubHeading
+										size="md"
 										truncate
-										display="block"
 									>
 										{shopTitle}
-									</Text>
+									</SubHeading>
 								</Link>
 							</RouterLink>
 						)}

@@ -3,16 +3,13 @@ import {
 	HStack,
 	IconButton,
 	Link,
-	Stack,
 	Text,
 } from '@chakra-ui/react';
-import {
-	CARD_SHOP_TITLE_PROPS,
-	CARD_TITLE_PROPS,
-} from '@client/components/cards/ListingCard';
+import { CARD_TITLE_PROPS } from '@client/components/cards/ListingCard';
 import { CountryFlagIcon } from '@client/components/icons/CountryFlagIcon';
 import { AppImage } from '@client/components/imageDisplay/AppImage';
 import { ImagePlaceholder } from '@client/components/imageDisplay/ImagePlaceholder';
+import { SubHeading } from '@client/components/textDisplay/SubHeading';
 import {
 	CARD_WIDTH,
 	CLIENT_ROUTES,
@@ -55,28 +52,25 @@ export const ShopCard = (props: ShopCardData) => {
 			</RouterLink>
 			<Card.Body
 				p={3}
-				gap={1.5}
+				gap={1}
 			>
-				<Stack gap={0.5}>
-					<RouterLink to={shopUrl}>
-						<Link asChild>
-							<Text
-								{...CARD_TITLE_PROPS}
-								truncate
-								display="block"
-							>
-								{props.title}
-							</Text>
-						</Link>
-					</RouterLink>
-					<Text
-						{...CARD_SHOP_TITLE_PROPS}
-						truncate
-						display="block"
-					>
-						{props.classification}
-					</Text>
-				</Stack>
+				<RouterLink to={shopUrl}>
+					<Link asChild>
+						<Text
+							{...CARD_TITLE_PROPS}
+							truncate
+							display="block"
+						>
+							{props.title}
+						</Text>
+					</Link>
+				</RouterLink>
+				<SubHeading
+					size="md"
+					truncate
+				>
+					{props.classification}
+				</SubHeading>
 
 				<HStack gap={2}>
 					<CountryFlagIcon
