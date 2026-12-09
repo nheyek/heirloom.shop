@@ -8,6 +8,7 @@ import {
 	Portal,
 	Span,
 	Stack,
+	Tabs,
 	Text,
 } from '@chakra-ui/react';
 import {
@@ -45,11 +46,17 @@ type SidebarProps = {
 
 const Sidebar = ({ navItems }: SidebarProps) => {
 	const { pathname } = useLocation();
+	const navigate = useNavigate();
+	const activeRoute =
+		navItems.find(({ route }) => pathname.startsWith(`/${route}`))
+			?.route ?? null;
 
 	return (
-		<Stack
-			gap={2}
-			p={3}
+		<Tabs.Root
+			value={activeRoute}
+			onValueChange={({ value }) => navigate(`/${value}`)}
+			orientation="vertical"
+			variant="subtle"
 			w={SIDEBAR_WIDTH}
 			display={{ base: 'none', sm: 'flex' }}
 			position="sticky"
@@ -57,36 +64,27 @@ const Sidebar = ({ navItems }: SidebarProps) => {
 			top={NAVBAR_HEIGHT}
 			overflowY="auto"
 		>
-			{navItems.map(({ label, icon: Icon, route }) => {
-				const isActive = pathname.startsWith(`/${route}`);
-				return (
-					<RouterLink
-						to={`/${route}`}
-						style={{ display: 'block' }}
+			<Tabs.List
+				w="100%"
+				p={2}
+				gap={2}
+			>
+				{navItems.map(({ label, icon: Icon, route }) => (
+					<Tabs.Trigger
 						key={route}
+						value={route}
+						justifyContent="flex-start"
+						gap={4}
+						p={4}
+						h="auto"
+						fontSize={22}
 					>
-						<HStack
-							gap={4}
-							p={4}
-							borderRadius="md"
-							bg={isActive ? 'gray.100' : 'transparent'}
-							_hover={{
-								bg: isActive ? 'gray.200' : 'gray.50',
-							}}
-							transition="background 0.15s"
-							color={isActive ? 'gray.900' : 'gray.700'}
-							fontSize={22}
-						>
-							<Icon />
-
-							<Span fontWeight={isActive ? 500 : 400}>
-								{label}
-							</Span>
-						</HStack>
-					</RouterLink>
-				);
-			})}
-		</Stack>
+						<Icon />
+						{label}
+					</Tabs.Trigger>
+				))}
+			</Tabs.List>
+		</Tabs.Root>
 	);
 };
 
