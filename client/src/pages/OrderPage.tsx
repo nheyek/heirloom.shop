@@ -13,7 +13,6 @@ import {
 } from '@client/components/orderPage/OrderDetailSections';
 import { useApiClient } from '@client/hooks/useApiClient';
 import { useMinDuration } from '@client/hooks/useMinDuration';
-import { DISPLAY_FONT_FAMILY } from '@client/theme';
 import { callApi } from '@client/utils/apiUtils';
 import { OrderResponse } from '@heirloom/common/contract';
 import { useEffect, useState } from 'react';
@@ -21,20 +20,16 @@ import { useParams, useSearchParams } from 'react-router-dom';
 
 const OrderPageSkeleton = () => (
 	<>
-		<OrderDetailTimelineSkeleton />
+		<Stack gap={10}>
+			<OrderDetailTimelineSkeleton />
 
-		<Stack gap={5}>
-			<Stack gap={2}>
-				<Skeleton
-					height={10}
-					width={200}
-				/>
-				<OrderDetailItemsListSkeleton />
+			<OrderDetailItemsListSkeleton />
+
+			<Stack gap={5}>
+				<OrderDetailSummaryAndShippingSkeleton />
+
+				<OrderDetailPaymentSectionSkeleton />
 			</Stack>
-
-			<OrderDetailSummaryAndShippingSkeleton />
-
-			<OrderDetailPaymentSectionSkeleton />
 		</Stack>
 
 		<Skeleton
@@ -46,30 +41,23 @@ const OrderPageSkeleton = () => (
 
 const OrderPageContent = ({ order }: { order: OrderResponse }) => (
 	<>
-		<OrderDetailTimeline
-			timeline={order.timeline}
-			shipments={order.shipments}
-		/>
+		<Stack gap={10}>
+			<OrderDetailTimeline
+				timeline={order.timeline}
+				shipments={order.shipments}
+			/>
 
-		<Stack gap={5}>
-			<Stack gap={2}>
-				<Text
-					fontFamily={DISPLAY_FONT_FAMILY}
-					fontSize={26}
-					fontWeight={500}
-				>
-					Item(s)
-				</Text>
-				<OrderDetailItemsList items={order.items} />
+			<OrderDetailItemsList items={order.items} />
+
+			<Stack gap={5}>
+				<OrderDetailSummaryAndShipping order={order} />
+
+				{order.paymentDetails && (
+					<OrderDetailPaymentSection
+						paymentDetails={order.paymentDetails}
+					/>
+				)}
 			</Stack>
-
-			<OrderDetailSummaryAndShipping order={order} />
-
-			{order.paymentDetails && (
-				<OrderDetailPaymentSection
-					paymentDetails={order.paymentDetails}
-				/>
-			)}
 		</Stack>
 
 		<Stack

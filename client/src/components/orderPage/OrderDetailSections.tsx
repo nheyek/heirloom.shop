@@ -10,9 +10,9 @@ import {
 	useBreakpointValue,
 } from '@chakra-ui/react';
 import { OrderItemCard } from '@client/components/cards/OrderItemCard';
+import { SubHeading } from '@client/components/textDisplay/SubHeading';
 import { CARD_WIDTH, Layout } from '@client/constants';
 import { useOrderItemCardLayout } from '@client/hooks/useOrderItemCardLayout';
-import { DISPLAY_FONT_FAMILY } from '@client/theme';
 import { formatDateLong } from '@client/utils/dateUtils';
 import { OrderStatus } from '@heirloom/common/constants';
 import {
@@ -51,20 +51,6 @@ const TIMELINE_STATUS_ICONS: Partial<Record<OrderStatus, IconType>> =
 		[OrderStatus.CONFIRMED]: FaCircleCheck,
 		[OrderStatus.SHIPPED]: FaTruck,
 	};
-
-export const SectionHeading = ({
-	children,
-}: {
-	children: string;
-}) => (
-	<Text
-		fontWeight={500}
-		fontSize={22}
-		fontFamily={DISPLAY_FONT_FAMILY}
-	>
-		{children}
-	</Text>
-);
 
 export const OrderDetailTimeline = ({
 	timeline,
@@ -226,8 +212,8 @@ export const OrderDetailSummaryAndShipping = ({
 	return (
 		<Flex
 			direction={isMobile ? 'column' : 'row'}
-			gapX={55}
 			gapY={5}
+			gapX={10}
 			alignItems="start"
 			fontSize={18}
 		>
@@ -235,7 +221,7 @@ export const OrderDetailSummaryAndShipping = ({
 				width={isMobile ? '100%' : 200}
 				gap={1}
 			>
-				<SectionHeading>Summary</SectionHeading>
+				<SubHeading size="xl">Summary</SubHeading>
 				<Stack gap={0.5}>
 					{[
 						{
@@ -282,7 +268,7 @@ export const OrderDetailSummaryAndShipping = ({
 			</Stack>
 
 			<Stack gap={1}>
-				<SectionHeading>Ship To</SectionHeading>
+				<SubHeading size="xl">Ship To</SubHeading>
 				<Text
 					whiteSpace="pre-line"
 					lineHeight={1.5}
@@ -361,7 +347,7 @@ export const OrderDetailPaymentSection = ({
 	paymentDetails: PaymentDetails;
 }) => (
 	<Stack gap={1}>
-		<SectionHeading>Payment</SectionHeading>
+		<SubHeading size="xl">Payment</SubHeading>
 		<PaymentDetailsDisplay paymentDetails={paymentDetails} />
 	</Stack>
 );
