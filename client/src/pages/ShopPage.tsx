@@ -177,7 +177,7 @@ export const ShopPage = () => {
 							mx="auto"
 							justifyContent="flex-end"
 							alignItems="flex-start"
-							gap={4}
+							gap={3}
 						>
 							<Stack
 								gap={0}
@@ -204,10 +204,7 @@ export const ShopPage = () => {
 											}),
 											{},
 										)}
-										fontFamily={
-											DISPLAY_FONT_FAMILY
-										}
-										fontWeight={800}
+										fontWeight={700}
 									>
 										{shopData?.classification}
 									</Text>

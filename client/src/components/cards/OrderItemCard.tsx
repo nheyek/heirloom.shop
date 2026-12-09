@@ -92,7 +92,7 @@ export const OrderItemCard = (props: Props) => {
 
 			{props.item.shopName && (
 				<SubHeading
-					size="sm"
+					size="md"
 					truncate
 				>
 					{props.item.shopName}

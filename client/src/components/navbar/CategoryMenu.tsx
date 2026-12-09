@@ -1,7 +1,6 @@
 import {
 	Button,
 	CloseButton,
-	Dialog,
 	HStack,
 	Icon,
 	IconButton,
@@ -9,14 +8,10 @@ import {
 	Popover,
 	Portal,
 	Stack,
-	useBreakpointValue,
 } from '@chakra-ui/react';
 import { NavbarButton } from '@client/components/navbar/Navbar';
 import { SubHeading } from '@client/components/textDisplay/SubHeading';
-import {
-	MENU_CONTENT_PADDING_Y,
-	NAVBAR_HEIGHT,
-} from '@client/constants';
+import { MENU_CONTENT_PADDING_Y } from '@client/constants';
 import { useCategories } from '@client/providers/CategoriesProvider';
 import { getCategoryPath } from '@client/utils/categoryUtils';
 import { useState } from 'react';
@@ -139,41 +134,7 @@ const CategoryMenuPanel = ({ onClose }: PanelProps) => {
 };
 
 export const CategoryMenu = () => {
-	const isMobile = useBreakpointValue({ base: true, md: false });
 	const [open, setOpen] = useState(false);
-	const close = () => setOpen(false);
-
-	const trigger = (
-		<NavbarButton
-			onClick={isMobile ? () => setOpen(true) : undefined}
-			aspectRatio={1}
-		>
-			<Icon as={FaBars} />
-		</NavbarButton>
-	);
-
-	if (isMobile) {
-		return (
-			<>
-				{trigger}
-				<Dialog.Root
-					open={open}
-					onOpenChange={(e) => setOpen(e.open)}
-					size="full"
-					lazyMount
-					unmountOnExit
-				>
-					<Portal>
-						<Dialog.Positioner top={NAVBAR_HEIGHT}>
-							<Dialog.Content height="100%">
-								<CategoryMenuPanel onClose={close} />
-							</Dialog.Content>
-						</Dialog.Positioner>
-					</Portal>
-				</Dialog.Root>
-			</>
-		);
-	}
 
 	return (
 		<Popover.Root
@@ -183,7 +144,11 @@ export const CategoryMenu = () => {
 			lazyMount
 			unmountOnExit
 		>
-			<Popover.Trigger asChild>{trigger}</Popover.Trigger>
+			<Popover.Trigger asChild>
+				<NavbarButton aspectRatio={1}>
+					<Icon as={FaBars} />
+				</NavbarButton>
+			</Popover.Trigger>
 			<Portal>
 				<Popover.Positioner>
 					<Popover.Content
@@ -191,7 +156,9 @@ export const CategoryMenu = () => {
 						maxH={MENU_MAX_HEIGHT}
 						overflow="hidden"
 					>
-						<CategoryMenuPanel onClose={close} />
+						<CategoryMenuPanel
+							onClose={() => setOpen(false)}
+						/>
 					</Popover.Content>
 				</Popover.Positioner>
 			</Portal>
